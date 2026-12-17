@@ -53,21 +53,27 @@ class Journal {
   const Journal({
     required this.contractions,
     this.lastSensation = Sensation.serrage,
+    this.langOverride,
   });
 
   /// Sorted by ascending start.
   final List<Contraction> contractions;
   final Sensation lastSensation;
+  /// 'fr' | 'en' | null (null = follow system locale).
+  final String? langOverride;
 
   factory Journal.empty() => const Journal(contractions: []);
 
   Journal copyWith({
     List<Contraction>? contractions,
     Sensation? lastSensation,
+    String? langOverride,
+    bool clearLang = false,
   }) {
     return Journal(
       contractions: contractions ?? this.contractions,
       lastSensation: lastSensation ?? this.lastSensation,
+      langOverride: clearLang ? null : langOverride ?? this.langOverride,
     );
   }
 
@@ -75,6 +81,7 @@ class Journal {
         'version': 1,
         'contractions': contractions.map((c) => c.toJson()).toList(),
         'lastSensation': lastSensation.name,
+        'lang': langOverride,
       };
 
   String encode() => jsonEncode(toJson());
@@ -107,10 +114,13 @@ Journal? parseJournal(Object? value) {
     'tresForte' => Sensation.tresForte,
     _ => Sensation.serrage,
   };
+  final lang = value['lang'];
+  final langOverride = lang == 'fr' || lang == 'en' ? lang : null;
 
   return Journal(
     contractions: contractions,
     lastSensation: lastSensation,
+    langOverride: langOverride,
   );
 }
 

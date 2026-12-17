@@ -28,6 +28,8 @@ Future<JournalStore> _pumpApp(WidgetTester tester) async {
   tester.view.physicalSize = const Size(1200, 2600);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
+  tester.platformDispatcher.localeTestValue = const Locale('fr');
+  addTearDown(tester.platformDispatcher.clearLocaleTestValue);
   final store = JournalStore(file: FakePersistence());
   await store.load();
   await tester.pumpWidget(ContractionApp(store: store));

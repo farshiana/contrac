@@ -145,6 +145,11 @@ class JournalStore extends ChangeNotifier {
   Future<void> setLastSensation(Sensation sensation) =>
       _commit((current) => current.copyWith(lastSensation: sensation));
 
+  Future<void> setLangOverride(String? lang) => _commit((current) {
+        if (lang != null && lang != 'fr' && lang != 'en') return current;
+        return current.copyWith(langOverride: lang, clearLang: lang == null);
+      });
+
   Future<void> clearAll() => _replaceAll(Journal.empty());
 }
 

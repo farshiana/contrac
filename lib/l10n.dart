@@ -5,6 +5,12 @@ class L {
 
   static bool get en => english;
 
+  /// Effective language: journal override if set, otherwise the system locale.
+  static bool englishFor(String? langOverride, String systemLanguageCode) {
+    if (langOverride != null) return langOverride == 'en';
+    return systemLanguageCode == 'en';
+  }
+
   // ---- units (used by dates.dart) ----
   static String get secUnit => 's';
   static String get minUnit => 'min';
@@ -22,6 +28,11 @@ class L {
       : const ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
   // ---- app shell ----
+  static String get menuLang => en ? 'Language' : 'Langue';
+  static String get langDialogTitle => en ? 'App language' : 'Langue de l’application';
+  static String get langSystem => en ? 'System' : 'Système';
+  static String get langFr => 'Français';
+  static String get langEn => 'English';
   static String get menuShareText => en ? 'Share summary (text)' : 'Partager le résumé (texte)';
   static String get menuShareCsv => en ? 'Share journal (CSV)' : 'Partager le journal (CSV)';
   static String get menuErase => en ? 'Erase journal' : 'Effacer le journal';

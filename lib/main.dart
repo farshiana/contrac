@@ -13,8 +13,6 @@ import 'store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // FR by default, EN when the device locale is English.
-  L.english = WidgetsBinding.instance.platformDispatcher.locale.languageCode == 'en';
   final store = JournalStore();
   await store.load();
   runApp(ContractionApp(store: store));
@@ -31,13 +29,20 @@ class ContractionApp extends StatelessWidget {
       store: store,
       child: ListenableBuilder(
         listenable: store,
-        builder: (context, _) => MaterialApp(
-          title: 'Contrac',
-          debugShowCheckedModeBanner: false,
-          theme: contractionTheme(Brightness.light),
-          darkTheme: contractionTheme(Brightness.dark),
-          home: const HomePage(),
-        ),
+        builder: (context, _) {
+          // FR by default; EN if the in-app override says so or the system locale is English.
+          L.english = L.englishFor(
+            store.journal.langOverride,
+            WidgetsBinding.instance.platformDispatcher.locale.languageCode,
+          );
+          return MaterialApp(
+            title: 'Contrac',
+            debugShowCheckedModeBanner: false,
+            theme: contractionTheme(Brightness.light),
+            darkTheme: contractionTheme(Brightness.dark),
+            home: const HomePage(),
+          );
+        },
       ),
     );
   }
@@ -117,12 +122,15 @@ class _HomePageState extends State<HomePage> {
                   await shareCsv(context, store);
                 case 'erase':
                   await eraseJournal(context, store);
+                case 'lang':
+                  await _showLangDialog(context, store);
               }
             },
             itemBuilder: (context) => [
               PopupMenuItem(value: 'text', child: Text(L.menuShareText)),
               PopupMenuItem(value: 'csv', child: Text(L.menuShareCsv)),
               const PopupMenuDivider(),
+              PopupMenuItem(value: 'lang', child: Text(L.menuLang)),
               PopupMenuItem(value: 'erase', child: Text(L.menuErase)),
             ],
           ),
@@ -352,6 +360,32 @@ class _JournalList extends StatelessWidget {
       ));
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: children);
+  }
+}
+
+Future<void> _showLangDialog(BuildContext context, JournalStore store) async {
+  final current = store.journal.langOverride;
+  final choice = await showDialog<String?>(
+    context: context,
+    builder: (context) => SimpleDialog(
+      title: Text(L.langDialogTitle),
+      children: [
+        RadioGroup<String?>(
+          groupValue: current,
+          onChanged: (v) => Navigator.pop(context, v),
+          child: Column(
+            children: [
+              RadioListTile<String?>(value: null, title: Text(L.langSystem)),
+              RadioListTile<String?>(value: 'fr', title: Text(L.langFr)),
+              RadioListTile<String?>(value: 'en', title: Text(L.langEn)),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+  if (choice != null || current != null) {
+    await store.setLangOverride(choice);
   }
 }
 

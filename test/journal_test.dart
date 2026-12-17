@@ -24,6 +24,13 @@ void main() {
     expect(parsed.contractions.first.sensation, Sensation.douloureuse);
   });
 
+  test('lang override round-trips and is validated', () {
+    final j = Journal(contractions: [], langOverride: 'en');
+    expect(parseJournal(j.encode())!.langOverride, 'en');
+    expect(parseJournal('{"version":1,"contractions":[],"lang":"de"}')!.langOverride, isNull);
+    expect(parseJournal('{"version":1,"contractions":[]}')!.langOverride, isNull);
+  });
+
   test('parse sorts contractions by start', () {
     final later = DateTime(2026, 11, 26, 15, 0);
     final earlier = DateTime(2026, 11, 26, 14, 0);
