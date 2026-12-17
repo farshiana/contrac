@@ -3,7 +3,7 @@ package app.contraction.journal
 import android.os.Bundle
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
-import 'package:flutter/foundation.dart'
+import package:flutter.foundation.kReleaseMode
 
 class MainActivity : FlutterActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
