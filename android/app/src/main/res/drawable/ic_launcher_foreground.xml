@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Contraction-like wave, kept inside the 66dp adaptive-icon safe zone -->
+    <path
+        android:pathData="M24,64 C34,40 44,40 54,64 C64,88 74,88 84,64"
+        android:strokeColor="#FBF6F1"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+</vector>
