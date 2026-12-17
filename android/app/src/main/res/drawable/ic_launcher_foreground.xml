@@ -7,7 +7,7 @@
     <!-- Contraction-like wave, kept inside the 66dp adaptive-icon safe zone -->
     <path
         android:pathData="M24,64 C34,40 44,40 54,64 C64,88 74,88 84,64"
-        android:strokeColor="#FBF6F1"
+        android:strokeColor="#8A3B52"
         android:strokeWidth="7"
         android:strokeLineCap="round"
         android:fillColor="#00000000" />
