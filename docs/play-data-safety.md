@@ -1,6 +1,6 @@
 # Play Console — Data safety & checklist (Contrac)
 
-À utiliser pour remplir les formulaires Play Console. Héberger d’abord [privacy-policy.md](privacy-policy.md) à une URL HTTPS publique stable.
+À utiliser pour remplir les formulaires Play Console. Héberger d’abord [privacy.md](privacy.md) à une URL HTTPS publique stable.
 
 ## Formulaire Data safety (réponses suggérées)
 

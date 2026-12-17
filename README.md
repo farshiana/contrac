@@ -23,7 +23,7 @@ Pas un dispositif médical : pas de diagnostic, pas de classification « vraie/f
 - Export en clair uniquement sur action de l’utilisateur, avec avertissement.
 - « Effacer le journal » supprime le fichier chiffré et la clé.
 
-Voir [docs/privacy-policy.md](docs/privacy-policy.md) et [docs/play-data-safety.md](docs/play-data-safety.md) pour la publication sur le Play Store.
+Voir [docs/privacy.md](docs/privacy.md) et [docs/play-data-safety.md](docs/play-data-safety.md) pour la publication sur le Play Store.
 
 ## Développement
 
