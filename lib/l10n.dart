@@ -55,7 +55,7 @@ class L {
   static String sensationLabel(String name) => switch (name) {
         'serrage' => en ? 'Tightening' : 'Serrage',
         'douloureuse' => en ? 'Painful' : 'Douloureuse',
-        'tresForte' => en ? 'Intense' : 'Très forte',
+        'tresForte' => en ? 'Severe' : 'Très forte',
         _ => name,
       };
   static String get btnStart => en ? 'Start a contraction' : 'Démarrer une contraction';
