@@ -1,5 +1,6 @@
 package app.contraction.journal
 
+import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
@@ -9,7 +10,8 @@ class MainActivity : FlutterActivity() {
     super.onCreate(savedInstanceState)
     // Block screenshots and the recent-apps thumbnail of the journal in release builds only,
     // so debug builds can be screenshotted (e.g. for store assets).
-    if (!BuildConfig.DEBUG) {
+    val debuggable = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+    if (!debuggable) {
       window.setFlags(
         WindowManager.LayoutParams.FLAG_SECURE,
         WindowManager.LayoutParams.FLAG_SECURE,
